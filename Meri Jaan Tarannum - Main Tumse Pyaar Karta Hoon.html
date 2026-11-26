@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meri Jaan Tarannum ❤️ Main Tumse Pyaar Karta Hoon</title>
+    <!-- Tailwind CSS for responsive layout & styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes for romantic script & Inter for clean readability -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Tone.js for gentle, optional romantic chime on interaction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        /* Custom styles for deep romantic atmosphere and smooth animations */
+        body {
+            background: radial-gradient(circle at center, #1f0510 0%, #090105 100%);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-romantic {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Subtle glowing pulse for the central dedication */
+        @keyframes pulseGlow {
+            0%, 100% {
+                text-shadow: 0 0 12px rgba(255, 77, 136, 0.7), 0 0 25px rgba(255, 26, 102, 0.5);
+                transform: scale(1);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 102, 153, 0.95), 0 0 40px rgba(255, 26, 102, 0.8);
+                transform: scale(1.03);
+            }
+        }
+
+        .glow-text {
+            animation: pulseGlow 2.8s infinite ease-in-out;
+        }
+
+        /* Glassmorphism card styling */
+        .glass-panel {
+            background: rgba(35, 8, 20, 0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 105, 180, 0.25);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Canvas fills the entire viewport */
+        #heartCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: block;
+        }
+
+        /* Floating UI layer above canvas */
+        #uiLayer {
+            position: relative;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .interactive-btn {
+            pointer-events: auto;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .interactive-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col justify-between items-center text-white relative">
+
+    <!-- Full-screen Animated Typographic Heart Canvas -->
+    <canvas id="heartCanvas"></canvas>
+
+    <!-- Foreground Romantic Overlay -->
+    <div id="uiLayer" class="h-full w-full flex flex-col justify-between items-center p-4 sm:p-8">
+        
+        <!-- Top Header Dedication -->
+        <header class="text-center mt-2 sm:mt-4">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.3em] text-pink-300/80 mb-1">
+                Hamesha Aur Har Pal
+            </p>
+            <h1 class="font-romantic text-4xl sm:text-6xl md:text-7xl text-pink-100 glow-text">
+                Meri Jaan Tarannum
+            </h1>
+        </header>
+
+        <!-- Bottom Interactive Love Note Card -->
+        <footer class="w-full max-w-md mb-2 sm:mb-6 flex flex-col items-center gap-3">
+            <div id="messageCard" class="glass-panel rounded-2xl p-4 sm:p-5 text-center w-full transition-all duration-500">
+                <p id="loveQuote" class="text-sm sm:text-base text-pink-100/95 font-light leading-relaxed">
+                    "Mere dil ki har dhadkan sirf tumhara naam leti hai, Tarannum. Main tumse lafzon se bhi zyada pyaar karta hoon."
+                </p>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex flex-wrap justify-center gap-3">
+                <button id="loveBurstBtn" class="interactive-btn bg-gradient-to-r from-rose-600 to-pink-500 hover:from-rose-500 hover:to-pink-400 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full shadow-lg shadow-pink-600/30 flex items-center gap-2">
+                    <span>❤️</span>
+                    <span>Pyaar Barsao</span>
+                </button>
+                <button id="nextNoteBtn" class="interactive-btn glass-panel hover:bg-pink-950/60 text-pink-200 text-xs sm:text-sm font-medium px-5 py-3 rounded-full flex items-center gap-2">
+                    <span>💌</span>
+                    <span>Agla Paigham</span>
+                </button>
+            </div>
+            <p class="text-[11px] text-pink-300/50">Dil par kahin bhi chhu kar dekho ✨</p>
+        </footer>
+
+    </div>
+
+    <script>
+        /**
+         * Romantic Typographic Heart Animation for Meri Jaan Tarannum (Roman Hindi Edition)
+         */
+
+        const canvas = document.getElementById('heartCanvas');
+        const ctx = canvas.getContext('2d');
+        const loveQuoteEl = document.getElementById('loveQuote');
+        const loveBurstBtn = document.getElementById('loveBurstBtn');
+        const nextNoteBtn = document.getElementById('nextNoteBtn');
+
+        // Romantic Roman Hindi messages dedicated to Tarannum
+        const loveNotes = [
+            "Mere dil ki har dhadkan sirf tumhara naam leti hai, Tarannum. Main tumse lafzon se bhi zyada pyaar karta hoon.",
+            "Meri Jaan Tarannum, tum hi mera aaj ho, mera kal ho, aur meri poori zindagi ho.",
+            "Is matlabi duniya mein sirf tum hi ho jo meri hamesha ki khushi ho, Tarannum.",
+            "Tum meri zindagi ki sabse khoobsurat wajah ho, Meri Jaan. Main tumse beinteha mohabbat karta hoon! ❤️",
+            "Zindagi chahe kahin bhi le jaaye, mere dil ka sukoon hamesha tum mein hi rahega, Tarannum.",
+            "Tum meri khamoshi ka sangeet ho aur mere andheron ki roshni ho, Meri Jaan."
+        ];
+        let currentNoteIndex = 0;
+
+        // Roman Hindi phrases woven into the animated heart silhouette
+        const heartPhrases = [
+            "Pyaar Karta Hoon",
+            "Meri Jaan",
+            "Tarannum ❤️",
+            "Tumse Mohabbat Hai",
+            "Hamesha Tumhara",
+            "Meri Jaan ❤️"
+        ];
+
+        let width = 0;
+        let height = 0;
+        let heartParticles = [];
+        let burstParticles = [];
+        let ambientStars = [];
+        let time = 0;
+        let audioInitialized = false;
+        let synth = null;
+
+        // Initialize gentle romantic chime using Tone.js on first user interaction
+        function triggerChime() {
+            try {
+                if (!audioInitialized && typeof Tone !== 'undefined') {
+                    Tone.start();
+                    synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.08, decay: 0.4, sustain: 0.2, release: 1.5 }
+                    }).toDestination();
+                    synth.volume.value = -14;
+                    audioInitialized = true;
+                }
+                if (synth) {
+                    const chords = [
+                        ["C5", "E5", "G5"],
+                        ["A4", "C5", "E5"],
+                        ["F4", "A4", "C5"],
+                        ["G4", "B4", "D5"]
+                    ];
+                    const randomChord = chords[Math.floor(Math.random() * chords.length)];
+                    synth.triggerAttackRelease(randomChord, "8n");
+                }
+            } catch (e) {
+                // Fail silently if audio is blocked by browser policy
+            }
+        }
+
+        // Parametric heart curve equation
+        function getHeartPoint(t, scale) {
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            return { x: x * scale, y: y * scale };
+        }
+
+        // Resize canvas responsively and rebuild heart text points
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            buildHeartParticles();
+            buildAmbientStars();
+        }
+
+        // Populate text particles along concentric heart layers
+        function buildHeartParticles() {
+            heartParticles = [];
+            const minDim = Math.min(width, height);
+            // Adjust base scale for mobile vs desktop screens
+            const baseScale = minDim < 500 ? minDim / 42 : minDim / 46;
+
+            // Create outer glowing text ring + inner delicate layers
+            const layers = [
+                { scaleMult: 1.0, count: minDim < 500 ? 44 : 64, fontSize: minDim < 500 ? 11 : 14, alpha: 0.95 },
+                { scaleMult: 0.72, count: minDim < 500 ? 28 : 40, fontSize: minDim < 500 ? 9 : 11, alpha: 0.55 },
+                { scaleMult: 0.44, count: minDim < 500 ? 16 : 24, fontSize: minDim < 500 ? 8 : 10, alpha: 0.35 }
+            ];
+
+            layers.forEach((layer, layerIdx) => {
+                for (let i = 0; i < layer.count; i++) {
+                    const t = (Math.PI * 2 * i) / layer.count;
+                    const text = heartPhrases[(i + layerIdx) % heartPhrases.length];
+                    const hue = 330 + Math.sin(t * 2) * 20; // Rich rose-pink to crimson tones
+                    heartParticles.push({
+                        t: t,
+                        baseScale: baseScale * layer.scaleMult,
+                        text: text,
+                        fontSize: layer.fontSize,
+                        alpha: layer.alpha,
+                        hue: hue,
+                        speed: (layerIdx % 2 === 0 ? 1 : -1) * 0.0035,
+                        wobbleOffset: Math.random() * Math.PI * 2
+                    });
+                }
+            });
+        }
+
+        // Populate soft floating background sparkles
+        function buildAmbientStars() {
+            ambientStars = [];
+            const starCount = Math.floor((width * height) / 14000);
+            for (let i = 0; i < starCount; i++) {
+                ambientStars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.8 + 0.5,
+                    alpha: Math.random() * 0.7 + 0.2,
+                    twinkleSpeed: Math.random() * 0.03 + 0.01,
+                    vy: -(Math.random() * 0.25 + 0.05)
+                });
+            }
+        }
+
+        // Spawn interactive floating hearts & sparkles on tap/click
+        function createBurst(x, y, amount = 22) {
+            const symbols = ["❤️", "💖", "💕", "✨", "Tarannum"];
+            for (let i = 0; i < amount; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4.5 + 1.5;
+                const isWord = Math.random() < 0.18;
+                burstParticles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.5,
+                    gravity: 0.05,
+                    alpha: 1,
+                    decay: Math.random() * 0.015 + 0.01,
+                    size: isWord ? 13 : Math.random() * 14 + 12,
+                    content: isWord ? "Meri Jaan ❤️" : symbols[Math.floor(Math.random() * 4)],
+                    rotation: (Math.random() - 0.5) * 0.4
+                });
+            }
+        }
+
+        // Main animation render loop
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            time += 0.03;
+
+            // 1. Draw ambient background sparkles
+            ambientStars.forEach(star => {
+                star.y += star.vy;
+                if (star.y < 0) star.y = height;
+                const currentAlpha = star.alpha * (0.6 + 0.4 * Math.sin(time * 2 + star.x));
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 182, 193, ${currentAlpha})`;
+                ctx.fill();
+            });
+
+            // Heartbeat rhythm calculation (lub-dub effect)
+            const beat = 1 + 0.065 * Math.pow(Math.sin(time * 2.2), 4);
+            const centerX = width / 2;
+            // Shift heart slightly upward on smaller screens so bottom card never overlaps
+            const centerY = height < 680 ? height * 0.44 : height * 0.47;
+
+            // 2. Draw glowing typographic heart particles
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            heartParticles.forEach(p => {
+                p.t += p.speed;
+                const pos = getHeartPoint(p.t, p.baseScale * beat);
+                const x = centerX + pos.x;
+                const y = centerY + pos.y;
+
+                // Calculate tangent angle so text flows smoothly along the heart contour
+                const nextPos = getHeartPoint(p.t + 0.05, p.baseScale * beat);
+                let angle = Math.atan2(nextPos.y - pos.y, nextPos.x - pos.x);
+                // Keep text right-side up for easy reading
+                if (angle > Math.PI / 2 || angle < -Math.PI / 2) {
+                    angle += Math.PI;
+                }
+
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.font = `600 ${p.fontSize}px 'Inter', sans-serif`;
+                ctx.fillStyle = `hsla(${p.hue}, 100%, 72%, ${p.alpha})`;
+                ctx.shadowColor = `hsla(${p.hue}, 100%, 55%, 0.7)`;
+                ctx.shadowBlur = 8;
+                ctx.fillText(p.text, 0, 0);
+                ctx.restore();
+            });
+
+            // 3. Draw center glowing monogram inside the heart
+            ctx.save();
+            ctx.translate(centerX, centerY - 6);
+            ctx.scale(beat, beat);
+            ctx.font = `${Math.min(width, height) < 500 ? 30 : 42}px 'Great Vibes', cursive`;
+            ctx.fillStyle = '#fff0f5';
+            ctx.shadowColor = '#ff1a75';
+            ctx.shadowBlur = 18;
+            ctx.fillText('Meri Jaan', 0, -14);
+            ctx.font = `${Math.min(width, height) < 500 ? 28 : 38}px 'Great Vibes', cursive`;
+            ctx.fillStyle = '#ff99c2';
+            ctx.fillText('Tarannum', 0, 22);
+            ctx.restore();
+
+            // 4. Draw interactive burst hearts
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                const bp = burstParticles[i];
+                bp.x += bp.vx;
+                bp.y += bp.vy;
+                bp.vy += bp.gravity;
+                bp.alpha -= bp.decay;
+
+                if (bp.alpha <= 0) {
+                    burstParticles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = bp.alpha;
+                ctx.translate(bp.x, bp.y);
+                ctx.rotate(bp.rotation);
+                ctx.font = `600 ${bp.size}px 'Inter', sans-serif`;
+                ctx.fillStyle = '#ff80b3';
+                ctx.fillText(bp.content, 0, 0);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        // Event Listeners for Mouse & Touch
+        window.addEventListener('resize', resizeCanvas);
+
+        canvas.addEventListener('pointerdown', (e) => {
+            createBurst(e.clientX, e.clientY, 18);
+            triggerChime();
+        });
+
+        loveBurstBtn.addEventListener('click', () => {
+            const centerX = width / 2;
+            const centerY = height * 0.45;
+            createBurst(centerX, centerY, 35);
+            triggerChime();
+        });
+
+        nextNoteBtn.addEventListener('click', () => {
+            currentNoteIndex = (currentNoteIndex + 1) % loveNotes.length;
+            loveQuoteEl.style.opacity = 0;
+            setTimeout(() => {
+                loveQuoteEl.textContent = `"${loveNotes[currentNoteIndex]}"`;
+                loveQuoteEl.style.opacity = 1;
+            }, 220);
+            createBurst(width / 2, height * 0.45, 14);
+            triggerChime();
+        });
+
+        // Start animation once window loads
+        window.onload = function () {
+            resizeCanvas();
+            animate();
+        };
+    </script>
+</body>
+</html>
